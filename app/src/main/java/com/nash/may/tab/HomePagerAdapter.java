@@ -7,24 +7,38 @@ import androidx.fragment.app.FragmentPagerAdapter;
 
 public class HomePagerAdapter extends FragmentPagerAdapter {
 
-    private final int[] colors = {
-            android.R.color.holo_red_light,
-            android.R.color.holo_green_light,
-            android.R.color.holo_blue_light
-    };
-
     public HomePagerAdapter(@NonNull FragmentManager fm) {
         super(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
     }
 
     @Override
     public int getCount() {
-        return colors.length;
+        return 3;          // 3 个 tab
     }
 
     @NonNull
     @Override
     public Fragment getItem(int position) {
-        return PageFragment.newInstance(colors[position]);
+        switch (position) {
+            case 0:
+                return new PageFragment();      // 首页
+            case 1:
+                return new PageFragment();  // 发现
+            case 2:
+                return new PageFragment();      // 我的
+            default:
+                throw new IllegalArgumentException("no fragment for position " + position);
+        }
+    }
+
+    /* 可选：给 TabLayout 提供页面标题 */
+    @Override
+    public CharSequence getPageTitle(int position) {
+        switch (position) {
+            case 0: return "首页";
+            case 1: return "发现";
+            case 2: return "我的";
+            default: return "";
+        }
     }
 }
