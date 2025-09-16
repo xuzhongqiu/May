@@ -23,9 +23,9 @@ public class HomePagerAdapter extends FragmentPagerAdapter {
             case 0:
                 return new PageFragment();      // 首页
             case 1:
-                return new PageFragment();  // 发现
+                return new DiscoverFragment();  // 发现
             case 2:
-                return new PageFragment();      // 我的
+                return new MineFragment();      // 我的
             default:
                 throw new IllegalArgumentException("no fragment for position " + position);
         }
