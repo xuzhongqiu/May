@@ -1,0 +1,7 @@
+package com.nash.may
+
+
+fun main () {
+    val num = 200
+    println("num is $num")
+}
